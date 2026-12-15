@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>SysML v2 Studio</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="workspace.css" />
+  </head>
+  <body>
+    <header>
+      <strong><i data-icon="logo"></i>SysML Studio <small>v2</small></strong>
+      <nav id="menus"></nav>
+      <span class="space"></span><button id="saved"></button
+      ><button data-act="save" class="primary">
+        <i data-icon="save"></i>保存
+      </button>
+    </header>
+    <main>
+      <div id="layout"></div>
+      <div id="minimized-panes" aria-label="最小化したパネル" hidden></div>
+      <div id="pool" hidden>
+        <aside id="left"></aside>
+        <section id="workspace">
+          <div id="tabs"></div>
+          <div id="tools"></div>
+          <div id="work"></div>
+        </section>
+        <aside id="general" class="inspector"></aside>
+        <aside id="ownership" class="inspector"></aside>
+        <aside id="relation" class="inspector"></aside>
+        <aside id="usage" class="inspector"></aside>
+        <aside id="metadata" class="inspector"></aside>
+        <aside id="outline"></aside>
+      </div>
+    </main>
+    <footer></footer>
+    <div id="menu" class="popup" hidden></div>
+    <div id="submenu" class="popup" hidden></div>
+    <div id="preview-drop" hidden></div>
+    <dialog></dialog>
+    <dialog id="reference" aria-labelledby="reference-title">
+      <h2 id="reference-title">他要素を参照...</h2>
+      <div class="line">
+        <input
+          type="search"
+          aria-label="参照候補を検索"
+          placeholder="名前・短縮名・パスで検索"
+          autofocus
+        />
+        <select aria-label="種類で絞り込み"></select>
+      </div>
+      <div class="ref-filters"></div>
+      <div class="sub" id="reference-count"></div>
+      <div id="reference-results"></div>
+      <div class="actions">
+        <button type="button" id="clear-reference">指定を解除</button>
+        <span class="space"></span>
+        <button type="button" id="cancel-reference">キャンセル</button>
+        <button type="button" class="primary" id="apply-reference">選択</button>
+      </div>
+    </dialog>
+    <dialog id="standards"></dialog>
+    <input type="file" accept=".json" hidden id="file" />
+    <script src="presets.js"></script>
+    <script src="search.js"></script>
+    <script src="views.js"></script>
+    <script src="editor.js"></script>
+    <script src="workspace.js"></script>
+    <script src="outline.js"></script>
+    <script src="modeling.js"></script>
+    <script src="assist.js"></script>
+    <script src="conventions.js"></script>
+    <script src="folder.js"></script>
+    <script src="studio.js"></script>
+  </body>
+</html>
