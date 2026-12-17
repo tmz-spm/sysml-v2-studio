@@ -6,15 +6,16 @@
     <title>SysML v2 Studio</title>
     <link rel="stylesheet" href="style.css" />
     <link rel="stylesheet" href="workspace.css" />
+    <link rel="stylesheet" href="view-picker.css" />
+    <link rel="stylesheet" href="integrations.css" />
+    <link rel="stylesheet" href="git-dialog.css" />
   </head>
   <body>
     <header>
       <strong><i data-icon="logo"></i>SysML Studio <small>v2</small></strong>
       <nav id="menus"></nav>
-      <span class="space"></span><button id="saved"></button
-      ><button data-act="save" class="primary">
-        <i data-icon="save"></i>保存
-      </button>
+      <span class="space"></span>
+      <span id="saved" role="status"></span>
     </header>
     <main>
       <div id="layout"></div>
@@ -73,5 +74,7 @@
     <script src="conventions.js"></script>
     <script src="folder.js"></script>
     <script src="studio.js"></script>
+    <script src="git-dialog.js"></script>
+    <script src="integrations.js"></script>
   </body>
 </html>

@@ -354,7 +354,7 @@ function persist() {
     if (!folderSession) {
       $("#saved").classList.remove("danger");
       $("#saved").textContent = "ブラウザー内のみ";
-      $("#saved").title = "保存先を選んでフォルダーに保存";
+      $("#saved").title = "ファイル → フォルダーに保存 で保存先を選択";
     }
   } catch {
     if (!folderSession)
@@ -518,6 +518,14 @@ function sysmlIndexed(file) {
   return lines.join("\n");
 }
 const commands = {
+  mcpSetup: ["MCP サーバーの設定…", "props"],
+  mcpTools: ["コマンド一覧と使用例…", "code"],
+  mcpCheck: ["接続テスト…", "check"],
+  connectBridge: ["ローカル連携…", "link"],
+  gitStatus: ["変更と差分…", "file"],
+  gitCommit: ["変更を選んでコミット…", "check"],
+  gitLog: ["コミット履歴…", "tree"],
+  saveStatus: ["保存エラーの詳細…", "file"],
   conventions: ["記述規約を開く", "file"],
   assist: ["補助モードを有効にする", "check"],
   review: ["工程ガイド・要求の抜けを確認", "check"],
@@ -574,6 +582,7 @@ const menus = {
     "-",
     "save",
     "saveAs",
+    "saveStatus",
     "-",
     "importCode",
     "export",
@@ -594,6 +603,8 @@ const menus = {
     "-",
     "guide",
   ],
+  MCP: ["mcpSetup", "mcpTools", "mcpCheck", "-", "reloadFolder"],
+  Git: ["connectBridge", "-", "gitStatus", "gitCommit", "gitLog"],
   要素: ["show", "relocate", "wire", "edit", "remove"],
   プロジェクト: ["assist", "review", "conventions"],
   要求: ["trace", "-", "requirement", "verification", "-", "satisfy", "verify"],
@@ -641,6 +652,7 @@ function button(a, label = "", cls = "") {
   }
   const disabled =
     (a === "reloadFolder" && !folderSession) ||
+    (a === "saveStatus" && !folderSession?.error) ||
     (isConventions(selected) && ["code", "edit"].includes(a)) ||
     (guided &&
       ((a === "add" && !typesHere.length) ||
@@ -766,6 +778,15 @@ function tabTitle(t) {
     esc(item.kind === "view" ? item.name : "ビュー · " + item.name)
   );
 }
+function viewSettingsButton(view) {
+  const auto = view.kind !== "view" || view.automatic;
+  const label = auto ? "自動生成ビュー設定" : "ビュー設定";
+  const prefix = auto ? '<span class="auto-prefix">自動生成</span>' : "";
+  return (
+    '<button data-view-settings aria-label="' + label + '" title="' +
+    label + '">' + icon("props") + "<span>" + prefix + "ビュー設定</span></button>"
+  );
+}
 function render(keepTree = false) {
   return indexed(() => renderIndexed(keepTree));
 }
@@ -823,7 +844,8 @@ function renderIndexed(keepTree) {
         ? button("export", "SysML 出力", "primary")
         : phaseAt(workingOwner()) === "Views"
           ? button("view", "ビューを追加", "primary")
-          : button("add", "要素を追加", "primary"));
+          : button("add", "要素を追加", "primary")) +
+      (isView(tab) ? viewSettingsButton(entry(tab)) : "");
   work.className = isView(tab) ? "graph" : "";
   work.dataset.tab = tab;
   if (!tab)
@@ -1565,8 +1587,13 @@ function newActor(action, linkedRequirement) {
           more.add(p.id);
         }
         selected = id;
-        query = "";
-        if (tab !== traceTab) {
+        if (tab !== tableTab) query = "";
+        if (tab === tableTab) {
+          // Keep the table open and preserve filters that still match the new row.
+          prepareOutlineRow(node(id));
+          if (!roots().some((root) => within(node(id), root.id)))
+            activeView = pkg.id;
+        } else if (tab !== traceTab) {
           showPane("workspace");
           openView(
             roots().some((root) => within(node(id), root.id))
@@ -1575,7 +1602,8 @@ function newActor(action, linkedRequirement) {
           );
         }
       });
-      fit();
+      if (tab === tableTab) showOutlineRow(id);
+      else fit();
     },
   );
   const form = $("dialog form");
@@ -2164,8 +2192,8 @@ function install(m) {
   activeView = owner
     ? (byKind("view").find((v) => v.parent === owner.id)?.id ?? owner.id)
     : selected;
-  tab = activeView;
-  tabs = [tab, tableTab, codeId(ownerOf(get(selected), "file"))];
+  tab = tableTab;
+  tabs = [tableTab, activeView, codeId(ownerOf(get(selected), "file"))];
   query = "";
   explorerFilter = searchModel();
   collapsed.clear();
@@ -2186,7 +2214,7 @@ $("#file").onchange = async (e) => {
     alert("旧プロジェクトを読み込めませんでした。" + e.message);
   }
 };
-function createEntry(kind) {
+function createEntry(kind, viewDraft) {
   const parentKind = {
     directory: "directory",
     file: "directory",
@@ -2198,7 +2226,7 @@ function createEntry(kind) {
     kind === "package" && pkgOf(base)
       ? pkgOf(base)
       : kind === "view"
-        ? workingOwner()
+        ? (get(viewDraft?.ownerId) ?? workingOwner())
         : (ownerOf(base, parentKind) ??
           byKind(parentKind).find((o) => within(o, selected)) ??
           byKind(parentKind)[0]);
@@ -2218,13 +2246,7 @@ function createEntry(kind) {
         ? packageFields(null, owner)
         : nameField({ name: "" })) +
       (kind === "view"
-        ? viewFields(
-            base.kind === "view" && base.automatic
-              ? base
-              : phaseAt(owner) === "Views"
-                ? { targets: [model.entries[0].id] }
-                : {},
-          )
+        ? viewFields(viewDraft ?? { targets: [] })
         : ""),
     (data) => {
       const item = {
@@ -2237,8 +2259,12 @@ function createEntry(kind) {
         const error = applyPackageFields(item, data);
         if (error) return error;
       }
-      if (kind === "view")
-        Object.assign(item, readView(dialog.querySelector(".view-options")));
+      if (kind === "view") {
+        const draft = readView(dialog.querySelector(".view-options"));
+        const error = validateViewDraft(draft);
+        if (error) return error;
+        Object.assign(item, draft);
+      }
       if (kind === "file" && item.name && !item.name.endsWith(".sysml"))
         item.name += ".sysml";
       const err = nameError(item);
@@ -2247,12 +2273,19 @@ function createEntry(kind) {
         if (kind === "package") insertPackage(item);
         else model.entries.push(item);
         selected = item.id;
-        query = "";
-        if (isView(item.id)) openView(item.id);
+        if (tab === tableTab && kind !== "view") {
+          prepareOutlineRow(item);
+          if (isView(item.id)) activeView = item.id;
+        } else {
+          query = "";
+          if (isView(item.id)) openView(item.id);
+        }
       });
-      fit();
+      if (tab === tableTab) showOutlineRow(item.id);
+      else fit();
     },
   );
+  if (kind === "view") initViewFields(dialog.querySelector(".view-options"));
   if (kind === "package" && model.assist) bindPackageFields();
 }
 function removeActor() {
@@ -2434,7 +2467,7 @@ function newProject() {
         draft.entries[0].name +
         "」フォルダーを作り、編集を随時ファイルに保存します。"
       : canUseFolders()
-        ? "ブラウザー内で作業します。あとから「保存」でフォルダーを選べます。"
+        ? "ブラウザー内で作業します。あとから「ファイル → フォルダーに保存」でフォルダーを選べます。"
         : "フォルダーへの自動保存には PC 版の Edge または Chrome を使用してください。";
     const file = conventionFile(draft);
     $("#convention-hint").textContent = file
@@ -2449,6 +2482,17 @@ function newProject() {
 }
 function run(a) {
   switch (a) {
+    case "mcpSetup":
+    case "mcpTools":
+    case "mcpCheck":
+    case "gitStatus":
+    case "gitCommit":
+    case "gitLog":
+    case "connectBridge":
+      return openIntegration(a);
+    case "saveStatus":
+      if (folderSession?.error) alert(folderSession.error.message);
+      return;
     case "conventions":
       return openConventions();
     case "assist":
@@ -2778,15 +2822,13 @@ try {
 } catch {
   storageBlocked = true;
   alert(
-    "前回の自動保存を読み込めませんでした。作業内容は保存ボタンで保存してください。",
+    "前回の自動保存を読み込めませんでした。ファイル → フォルダーに保存 を使用してください。",
   );
 }
 initViews();
 initWorkspace();
 install(model);
 render();
-$("#saved").onclick = () =>
-  folderSession?.error ? alert(folderSession.error.message) : run("save");
 resumeFolder().catch((e) => {
   if (folderSession) {
     folderSession.error = e;

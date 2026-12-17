@@ -1,0 +1,240 @@
+/* Keep the entry points visible when the workspace sits between two docks. */
+#workspace {
+  container-type: inline-size;
+}
+#tools [data-view-settings] {
+  color: #225888;
+  background: #f5f9ff;
+  border-color: #ccddec;
+  padding: 5px 8px;
+  font-size: 12px;
+}
+#tools [data-view-settings]:hover {
+  background: #e7f1ff;
+}
+@container (width < 940px) {
+  #tools:has([data-view-settings]) [data-act="child"] {
+    font-size: 0;
+    gap: 0;
+  }
+}
+@container (width < 790px) {
+  #tools [data-view-settings] .auto-prefix {
+    display: none;
+  }
+}
+@container (width < 850px) {
+  #tools:has([data-act="child"]) [data-view-settings] .auto-prefix {
+    display: none;
+  }
+  #tools .ownership-toggle {
+    margin-inline: 0;
+  }
+  #tools {
+    gap: 2px;
+    padding-inline: 4px;
+  }
+  #tools em {
+    margin-inline: 2px;
+  }
+}
+@container (width < 750px) {
+  #tools .ownership-toggle {
+    font-size: 0;
+    gap: 0;
+  }
+  #tools .ownership-toggle input {
+    width: 15px;
+    height: 15px;
+  }
+}
+@container (width < 630px) {
+  #tools [data-act="layout"],
+  #tools [data-act="wire"] {
+    font-size: 0;
+    gap: 0;
+  }
+}
+@container (width < 535px) {
+  #tools [data-view-settings] span {
+    display: none;
+  }
+}
+@container (width < 470px) {
+  #tools em {
+    display: none;
+  }
+  #tools .primary {
+    padding-inline: 4px;
+  }
+  #tools [data-display-options] {
+    font-size: 11px;
+  }
+}
+@media (max-width: 820px) {
+  header nav button {
+    padding-inline: 6px;
+  }
+  header #saved.danger {
+    font-size: 11px;
+  }
+}
+dialog.integration {
+  width: min(650px, 95vw);
+  max-height: 91dvh;
+  color: #24394f;
+  padding: 18px 22px;
+  overflow: auto;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+.integration h2 {
+  margin: 0;
+  font-size: 17px;
+}
+.integration p,
+.integration ol {
+  margin-block: 10px;
+}
+.integration .setup-steps {
+  padding-left: 22px;
+}
+.integration li {
+  padding: 2px 0;
+}
+.integration li::marker {
+  color: var(--blue);
+  font-weight: 600;
+}
+.integration label {
+  margin-block: 9px 0;
+}
+.integration .check {
+  display: flex;
+  align-items: center;
+  margin-top: 22px;
+}
+.integration input,
+.integration select {
+  padding: 5px 8px;
+  margin-top: 4px;
+}
+.integration input[type="checkbox"] {
+  width: auto;
+  margin: 0 5px 0 0;
+}
+.integration input[type="search"] {
+  margin: 13px 0 10px;
+}
+.integration code,
+.integration pre,
+.integration textarea {
+  font:
+    12px/1.55 ui-monospace,
+    "SFMono-Regular",
+    Consolas,
+    monospace;
+  color: #245a87;
+}
+.integration code {
+  background: #f1f6fc;
+  border-radius: 4px;
+  padding: 1px 4px;
+}
+.integration pre,
+.integration textarea {
+  background: #f6f9fc;
+  border: 1px solid #d4e0eb;
+  border-radius: 5px;
+  white-space: pre-wrap;
+  padding: 10px 12px;
+  min-height: 0;
+  margin-block: 6px;
+}
+.integration .integration-actions,
+.integration .integration-options {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.integration .integration-options {
+  gap: 16px;
+}
+.integration .integration-actions {
+  margin-top: 14px;
+}
+.integration button:not(.primary) {
+  color: #235987;
+  border-color: #d8e1ec;
+}
+.integration .integration-info {
+  background: #eef5ff;
+  border-left: 3px solid #5f97d3;
+  padding: 7px 10px;
+  margin-block: 12px;
+}
+.integration .caution {
+  background: #fff4e6;
+  border-left-color: #e9922f;
+}
+.integration .good {
+  background: #ebfaf2;
+  border-left-color: #209273;
+}
+.integration .integration-message {
+  font-size: 12px;
+  margin-bottom: 0;
+}
+.integration .integration-message.danger {
+  color: #b13029;
+}
+.integration .tool-list {
+  max-height: 42dvh;
+  overflow: auto;
+  border-block: 1px solid var(--line);
+}
+.integration .tool-list details {
+  margin: 0;
+  padding: 0;
+  border: none;
+  border-radius: 0;
+}
+.integration .tool-list details + details {
+  border-top: 1px solid #edf1f5;
+}
+.integration summary {
+  padding: 7px 1px;
+  color: #23496a;
+  cursor: pointer;
+}
+.integration summary:hover {
+  background: #f7f9fc;
+}
+.integration .tool-list summary code {
+  display: inline-block;
+  min-width: 182px;
+}
+.integration .tool-list summary span {
+  color: #354d64;
+  margin-left: 6px;
+  font-weight: 400;
+}
+.integration .operation-list {
+  padding: 0 10px;
+  margin: 8px 0;
+}
+@media (max-width: 650px) {
+  dialog.integration {
+    padding: 14px;
+  }
+  .integration .tool-list summary span {
+    display: block;
+    margin: 3px 0 0 16px;
+  }
+  .integration .integration-options {
+    gap: 2px;
+  }
+  .integration .check {
+    margin-top: 9px;
+  }
+}

@@ -2,9 +2,18 @@
   "name": "sysml-studio",
   "private": true,
   "scripts": {
-    "test": "node --test tests/*.test.cjs"
+    "test": "node --test tests/*.test.cjs",
+    "test:browser": "node --test tests/browser-smoke.cjs",
+    "check:mcp": "node bridge/check.cjs",
+    "bridge": "node bridge/local.cjs"
   },
-  "devDependencies": {
-    "jsdom": "26.1.0"
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.32.2",
+    "diff": "9.0.0",
+    "jsdom": "26.1.0",
+    "zod": "4.6.7"
+  },
+  "engines": {
+    "node": ">=22"
   }
 }

@@ -125,6 +125,9 @@ test("large model reuses cards, windows the explorer and applies the latest code
   });
   install(model);
   refresh();
+  assert($("#work #outline table"));
+  assert.equal(count("#stage"), 0);
+  run("graph");
   assert.equal(count("#stage .node"), 160);
   assert.equal(count("#stage .edge"), 159);
   assert(count("#tree .row") < 150);
@@ -651,7 +654,7 @@ test("guided preset, package naming, opt-out and project switch", (t) => {
   assert.equal(get().assist, true);
   validate(get());
 });
-test("guided edits reject incompatible package changes and Views defaults to the project", (t) => {
+test("guided edits reject incompatible package changes and explicitly select the project", (t) => {
   const {
     run,
     select,
@@ -678,7 +681,12 @@ test("guided edits reject incompatible package changes and Views defaults to the
   click("#cancel");
   select(phase("Views").id);
   assert($("#tools [data-act=view]"));
-  add("view", "Overview");
+  run("view");
+  $("dialog [name=name]").value = "Overview";
+  assert.equal($("dialog [data-view-picker]").hidden, false);
+  change("dialog [data-view-kind]", "directory");
+  click('dialog [data-view-add="' + get().entries[0].id + '"]');
+  click("dialog .primary");
   assert.equal(get().entries.at(-1).targets[0], get().entries[0].id);
   validate(get());
   const f = get().entries.find((n) => n.kind === "file");
@@ -1238,7 +1246,10 @@ test("ownership lines expand descendants independently per view without editing 
   assert.equal(count(".owner-layer"), 1);
   assert.equal(count("#stage .edge"), 1);
   assert.equal(count("#stage .fold"), 0);
-  assert.equal($("#general [name=ownershipLines]").checked, true);
+  assert.equal($("#general [name=ownershipLines]"), null);
+  click("#tools [data-view-settings]");
+  assert.equal($("dialog [name=ownershipLines]").checked, true);
+  click("#cancel");
   const card = (n) => $('#stage [data-node="' + n.id + '"]').closest(".node");
   assert(parseFloat(card(branch).style.top) > parseFloat(card(root).style.top));
   const beforeDisplay = JSON.stringify(get());
@@ -1284,7 +1295,7 @@ test("ownership lines expand descendants independently per view without editing 
   assert.equal(sysml(), source);
 });
 test("scoped view ownership lines stay independent of relation visibility", (t) => {
-  const { get, add, click, $, count, refresh, select, run } = setup(t);
+  const { get, add, click, $, count, refresh, select, run, change } = setup(t);
   add("add", "A");
   add("child", "B");
   add("child", "C");
@@ -1292,6 +1303,7 @@ test("scoped view ownership lines stay independent of relation visibility", (t) 
   select(a.id);
   run("view");
   $("dialog [name=name]").value = "Scoped";
+  change("dialog [name=range]", "owner");
   click("dialog [name=ownershipLines]");
   click("dialog [name=lines]");
   click("dialog .primary");
@@ -1303,9 +1315,14 @@ test("scoped view ownership lines stay independent of relation visibility", (t) 
   assert.equal(count(".ownership-wire"), 1);
   assert.equal($(".ownership-wire").dataset.child, c.id);
   assert.equal(count("#stage .edge"), 0);
-  click("#general [name=lines]");
+  assert.equal($("#general .view-options"), null);
+  click("#tools [data-view-settings]");
+  click("dialog [name=lines]");
+  click("dialog .primary");
   assert.equal(count("#stage .edge"), 1);
-  click("#general [name=ownershipLines]");
+  click("#tools [data-view-settings]");
+  click("dialog [name=ownershipLines]");
+  click("dialog .primary");
   assert(!$("#tools [name=ownershipLines]").checked);
   assert.equal(count("#stage .node"), 1);
 });
@@ -1451,7 +1468,16 @@ test("documentation and table tabs", (t) => {
     change,
     add,
   } = setup(t);
+  assert($("#work #outline table"));
+  assert.equal($("header [data-act=save]"), null);
+  assert.equal($("header button#saved"), null);
+  assert.equal($("#tools [data-view-settings]"), null);
+  click('[data-menu="ファイル"]');
+  assert($("#menu [data-act=save]"));
   add("add", "Test");
+  assert.match($("#work #outline table").textContent, /Test/);
+  assert.equal($("#stage"), null);
+  run("graph");
   assert.equal($(".node-title").textContent, "Test");
   assert.match($(".mainNode div").textContent, /^.{3}( def)?$/);
   run("table");
@@ -1502,4 +1528,24 @@ test("documentation and table tabs", (t) => {
   assert(!$('#tabs [data-tab="table:"]'));
   run("table");
   assert($('#tabs [data-tab="table:"]'));
+});
+
+test("adding table rows reveals collapsed ancestors and preserves matching searches", (t) => {
+  const { $, click, add, w } = setup(t);
+  const search = () => $("#outline input[type=search]");
+  const enter = (text) => {
+    search().value = text;
+    search().dispatchEvent(new w.Event("input", { bubbles: true }));
+  };
+  click('#outline [data-all="close"]');
+  add("add", "Control");
+  assert.match($("#outline tr.active").textContent, /Control/);
+  enter("Control");
+  add("add", "ControlBackup");
+  assert.equal(search().value, "Control");
+  assert.match($("#outline tr.active").textContent, /ControlBackup/);
+  add("add", "Recorder");
+  assert.equal(search().value, "");
+  assert.match($("#outline tr.active").textContent, /Recorder/);
+  assert.equal($("#stage"), null);
 });

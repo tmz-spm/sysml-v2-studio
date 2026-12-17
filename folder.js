@@ -307,7 +307,7 @@ function folderStatus() {
   const label = $("#saved");
   label.classList.toggle("danger", !!s.error);
   label.textContent = s.error
-    ? "保存停止 · 詳細"
+    ? "保存停止 · ファイルで詳細"
     : s.pending || s.running
       ? "保存中…"
       : "フォルダーに保存済み";
@@ -502,10 +502,10 @@ async function resumeFolder() {
   session.id = id;
   session.flushed = cached.serialized;
   folderSession = session;
-  // Do not request a permission prompt on page load. The Save button can
+  // Do not request a permission prompt on page load. The Save menu item can
   // request it from a user gesture when the browser has revoked access.
   session.error = Error(
-    "保存先への書き込み許可を確認してください。「保存」で再接続できます。",
+    "保存先への書き込み許可を確認してください。「ファイル → フォルダーに保存」で再接続できます。",
   );
   refresh();
   if (

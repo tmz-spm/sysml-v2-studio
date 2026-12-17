@@ -1,0 +1,145 @@
+/* View target picker: shared by new and existing views. */
+dialog:has(.view-options) {
+  width: min(850px, calc(100vw - 24px));
+  max-height: calc(100dvh - 24px);
+  overflow: auto;
+}
+.view-options .view-range,
+.view-pick-filters label,
+.view-pick-panel h4 {
+  margin: 0;
+}
+.view-options .view-range {
+  max-width: 330px;
+}
+.view-options .check {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin: 0;
+}
+.view-render-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  border-top: 1px solid var(--line);
+  margin-top: 12px;
+  padding-top: 10px;
+}
+.view-render-options [type="checkbox"] {
+  width: auto;
+  margin: 0;
+}
+.view-settings-scope {
+  overflow-wrap: anywhere;
+}
+.view-pick-columns {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  gap: 10px;
+}
+.view-pick-panel {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 9px;
+  background: #f7f9fc;
+}
+.view-pick-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+}
+.view-pick-filters {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  gap: 7px;
+  margin-top: 8px;
+}
+.view-pick-count {
+  margin-top: 8px;
+}
+.view-pick-warning {
+  margin: 0 0 6px;
+  padding: 6px 7px;
+  border-radius: 5px;
+  color: #614809;
+  background: #fff1ce;
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+.view-pick-list {
+  margin: 0;
+  min-height: 4rem;
+  max-height: min(30dvh, 245px);
+  overflow: auto;
+  list-style: none;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  background: white;
+}
+.view-pick-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 5px 7px;
+  gap: 6px;
+}
+.view-pick-item + .view-pick-item {
+  border-top: 1px solid #eef1f5;
+}
+.view-pick-item.is-selected {
+  background: #f1f7ff;
+}
+.view-pick-description {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.view-pick-description > * {
+  display: block;
+}
+.view-pick-description span {
+  color: var(--muted);
+  font-size: 11px;
+}
+.view-pick-item [aria-disabled="true"] {
+  color: #526580;
+  cursor: default;
+}
+.view-pick-pages {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  margin-top: 5px;
+  gap: 5px;
+  color: var(--muted);
+  font-size: 12px;
+}
+.view-pick-empty {
+  margin: 0;
+  padding: 8px;
+}
+dialog:has(.view-options) .actions {
+  flex-wrap: wrap;
+  margin-top: 12px;
+}
+.view-copy {
+  margin-right: auto;
+}
+@media (max-width: 620px) {
+  dialog:has(.view-options) {
+    padding: 12px;
+  }
+  dialog:has(.view-options) .actions {
+    bottom: -12px;
+  }
+  .view-pick-columns {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

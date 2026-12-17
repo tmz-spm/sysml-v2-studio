@@ -65,18 +65,23 @@ function configureColumns(host) {
 }
 const foldedRows = new Set(),
   extraRows = new Set();
-function focusOutline(id) {
-  const item = get(id);
+function prepareOutlineRow(item) {
   if (!matches(item, explorerFilter) || (explorerFilter.group && !item.type)) {
     explorerFilter = searchModel();
     query = "";
   }
   for (const p of ancestry(item)) foldedRows.delete(p.id);
+}
+function showOutlineRow(id, focus = false) {
+  const row = $('#outline tr[data-item="' + id + '"]');
+  if (focus) row?.focus({ preventScroll: true });
+  row?.scrollIntoView({ block: "center", inline: "nearest" });
+}
+function focusOutline(id) {
+  prepareOutlineRow(get(id));
   selected = id;
   openTab(tableTab);
-  const row = $('#outline tr[data-item="' + id + '"]');
-  row?.focus({ preventScroll: true });
-  row?.scrollIntoView({ block: "center", inline: "nearest" });
+  showOutlineRow(id, true);
 }
 function revealInView(id) {
   const n = get(id);

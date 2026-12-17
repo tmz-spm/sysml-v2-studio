@@ -1,0 +1,298 @@
+.studio-git-dialog {
+  width: min(880px, calc(100vw - 24px));
+  max-width: calc(100vw - 24px);
+  max-height: calc(100vh - 24px);
+  max-height: calc(100dvh - 24px);
+  padding: clamp(12px, 2.2vw, 24px);
+  overflow: auto;
+  overscroll-behavior: contain;
+  color: #263749;
+}
+.studio-git-dialog .git-header,
+.studio-git-dialog .git-controls,
+.studio-git-dialog .git-project {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+}
+.studio-git-dialog .git-header {
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+.studio-git-dialog h2 {
+  margin: 0;
+  font-size: 19px;
+}
+.studio-git-dialog button {
+  min-height: 28px;
+}
+.studio-git-dialog button:not(.primary) {
+  border-color: var(--line);
+}
+.studio-git-dialog button[aria-pressed="true"] {
+  color: #14589f;
+  background: var(--soft);
+  border-color: #b4d3f5;
+}
+.studio-git-dialog .git-project {
+  align-items: baseline;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 8px 10px;
+  background: #f5f8fc;
+}
+.studio-git-dialog .git-path {
+  font:
+    0.94em ui-monospace,
+    SFMono-Regular,
+    Consolas,
+    monospace;
+  overflow-wrap: anywhere;
+  unicode-bidi: isolate;
+  white-space: pre-wrap;
+}
+.studio-git-dialog .git-scope,
+.studio-git-dialog .git-feedback,
+.studio-git-dialog .git-note,
+.studio-git-dialog .git-history-meta {
+  color: #4a617a;
+  font-size: 12px;
+}
+.studio-git-dialog .git-scope {
+  margin: 8px 0 12px;
+}
+.studio-git-dialog .git-scope summary {
+  cursor: pointer;
+}
+.studio-git-dialog .git-scope p {
+  margin: 5px 0 0;
+}
+.studio-git-dialog .git-modes {
+  margin-block: 8px;
+}
+.studio-git-dialog .git-modes > :last-child {
+  margin-inline-start: auto;
+}
+.studio-git-dialog .git-feedback {
+  margin-block: 8px;
+}
+.studio-git-dialog .git-error,
+.studio-git-dialog .git-success,
+.studio-git-dialog .git-empty {
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 7px 10px;
+  overflow-wrap: anywhere;
+}
+.studio-git-dialog .git-error {
+  background: #fff2ed;
+  color: #8e2e19;
+  border-color: #f2c6bb;
+}
+.studio-git-dialog .git-success {
+  background: #eef9ef;
+  color: #136333;
+  border-color: #bfdac7;
+}
+.studio-git-dialog .git-empty {
+  background: #f8fafc;
+}
+.studio-git-dialog .git-body {
+  border-top: 1px solid var(--line);
+  padding-top: 10px;
+}
+.studio-git-dialog .git-body:empty {
+  display: none;
+}
+.studio-git-dialog .git-branch {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.studio-git-dialog .git-file-summary {
+  margin: 7px 0;
+}
+.studio-git-dialog input[type="search"] {
+  margin-bottom: 7px;
+}
+.studio-git-dialog .git-table-scroll {
+  overflow: auto;
+  max-height: 38vh;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+}
+.studio-git-dialog table {
+  width: 100%;
+  border-spacing: 0;
+  font-size: 12px;
+  text-align: start;
+}
+.studio-git-dialog th,
+.studio-git-dialog td {
+  padding: 6px 8px;
+  text-align: start;
+  vertical-align: top;
+  border-bottom: 1px solid var(--line);
+}
+.studio-git-dialog thead th {
+  position: sticky;
+  z-index: 1;
+  top: 0;
+  background: #f5f8fc;
+  color: #3f566e;
+}
+.studio-git-dialog tbody th {
+  width: 100%;
+  font-weight: 400;
+}
+.studio-git-dialog thead th,
+.studio-git-dialog td {
+  white-space: nowrap;
+}
+.studio-git-dialog td button {
+  min-width: max-content;
+  white-space: nowrap;
+}
+.studio-git-dialog tbody tr:last-child > * {
+  border-bottom: none;
+}
+.studio-git-dialog input[type="checkbox"] {
+  width: auto;
+  margin: 3px 0;
+  accent-color: var(--blue);
+}
+.studio-git-dialog .git-reason {
+  display: block;
+  color: #546982;
+  font-size: 11px;
+  overflow-wrap: anywhere;
+  margin-top: 4px;
+}
+.studio-git-dialog .git-pager {
+  justify-content: flex-end;
+  margin-block: 7px;
+  font-variant-numeric: tabular-nums;
+}
+.studio-git-dialog .git-compose,
+.studio-git-dialog .git-diff:not(:empty) {
+  margin-top: 12px;
+  padding-top: 9px;
+  border-top: 1px solid var(--line);
+}
+.studio-git-dialog .git-compose label {
+  display: block;
+}
+.studio-git-dialog .git-compose textarea {
+  display: block;
+  margin-top: 4px;
+}
+.studio-git-dialog .git-compose p {
+  margin: 4px 0 8px;
+}
+.studio-git-dialog .git-diff-title,
+.studio-git-dialog .git-confirm h3 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  height: auto;
+  padding: 0;
+  margin-bottom: 6px;
+  background: transparent;
+  border: 0;
+}
+.studio-git-dialog .git-patch,
+.studio-git-dialog .git-commit-message {
+  margin: 8px 0;
+  max-height: min(36vh, 340px);
+  overflow: auto;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: #f8fafc;
+  font:
+    12px/1.55 ui-monospace,
+    SFMono-Regular,
+    Consolas,
+    monospace;
+}
+.studio-git-dialog .git-patch {
+  display: grid;
+  padding-block: 5px;
+}
+.studio-git-dialog .git-diff-line {
+  display: block;
+  min-height: 1.55em;
+  padding-inline: 8px;
+}
+.studio-git-dialog .git-diff-add {
+  background: #e4f5e8;
+  color: #104e2d;
+}
+.studio-git-dialog .git-diff-del {
+  background: #fbe9e8;
+  color: #831d24;
+}
+.studio-git-dialog .git-diff-hunk {
+  background: #e7f2fd;
+  color: #1c538e;
+}
+.studio-git-dialog .git-diff-meta {
+  color: #536880;
+}
+.studio-git-dialog .git-commit-message {
+  padding: 8px 10px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.studio-git-dialog .git-confirm-paths {
+  max-height: 28vh;
+  overflow: auto;
+  margin: 8px 0;
+  padding: 6px 12px 6px 34px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+}
+.studio-git-dialog .git-confirm .git-controls {
+  justify-content: flex-end;
+}
+.studio-git-dialog .git-history {
+  list-style: none;
+  padding: 0;
+  margin: 8px 0;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+}
+.studio-git-dialog .git-history li + li {
+  border-top: 1px solid var(--line);
+}
+.studio-git-dialog .git-history li {
+  padding: 8px 10px;
+  overflow-wrap: anywhere;
+}
+.studio-git-dialog .git-subject {
+  font-weight: 600;
+  margin: 0 0 4px;
+}
+.studio-git-dialog .git-history-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  margin: 0;
+}
+.studio-git-dialog .git-controls select {
+  width: auto;
+}
+@media (max-width: 530px) {
+  .studio-git-dialog th,
+  .studio-git-dialog td {
+    padding: 5px 4px;
+  }
+  .studio-git-dialog .git-table-scroll {
+    max-height: 35vh;
+  }
+  .studio-git-dialog .git-path {
+    font-size: 0.89em;
+  }
+  .studio-git-dialog .git-modes > :last-child {
+    margin-inline-start: 0;
+  }
+}
